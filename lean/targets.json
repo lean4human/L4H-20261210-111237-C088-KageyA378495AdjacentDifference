@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111237-C088-KageyA378495AdjacentDifference",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For natural numbers $n$ and $k$ with $2\\le k\\le n$, let $T(n,k)$ be the number of derangements in $S_n$ with no cycle of length $k$. A derangement is a permutation with no fixed points.\n\nFor each $m\\in\\mathbb N$, the zero-indexed sequence A238474 is given by\n$$\nb(m)=\\frac{(-1)^m(m+3)!}{2(m+1)}.\n$$\nDoes every natural number $n\\ge 4$ satisfy\n$$\nT(n,n-1)-T(n,n-2)=\\lvert b(n-4)\\rvert?\n$$",
+          "title": "Kagey’s OEIS A378495 conjecture on the adjacent difference of derangement counts",
+          "value": "The conjecture asks whether the change caused by forbidding cycles of length $n-2$ instead of $n-1$ is governed by the absolute values of A238474."
+        },
+        "zh": {
+          "statement": "对满足 $2\\le k\\le n$ 的自然数 $n$ 和 $k$，记 $T(n,k)$ 为对称群 $S_n$ 中不含长度为 $k$ 的循环的错排数。错排是没有不动点的置换。\n\n数列 A238474 从下标 $0$ 开始。对每个 $m\\in\\mathbb N$，其通项为\n$$\nb(m)=\\frac{(-1)^m(m+3)!}{2(m+1)}.\n$$\n是否对每个自然数 $n\\ge 4$ 都有\n$$\nT(n,n-1)-T(n,n-2)=\\lvert b(n-4)\\rvert?\n$$",
+          "title": "Kagey 的 OEIS A378495 错排计数相邻列差分猜想",
+          "value": "这条猜想考察，将禁用的循环长度从 $n-1$ 改为 $n-2$ 后，错排计数之差能否由 A238474 的绝对值给出。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Kagey"
+        ],
+        "locator": "A378495, archived revision 70, FORMULA (%F), first conjecture, with the literal shift n−4 and range n ≥ 4. The entry heading defines the triangle and FORMULA gives T(n,1) = 0.",
+        "path": "README.md",
+        "prior_credit": "The TrureTuring dossier attributes the conjecture to Peter Kagey and traces it to revision 59 in 2024. Wolfdieter Lang supplied the companion sequence A238474. The fixed TrureTuring declaration refutes the universal identity at $n=5$, with $T(5,4)-T(5,3)=20$ and $\\lvert b(1)\\rvert=6$.",
+        "revision": "560782dceb51f294405acb7d6aba5f95c43f8d11",
+        "sha256": "b96245e4f04ad9980392c2ffad6210ff6da853583ef731f7ec43bc877796bb96"
+      },
+      "state": "preparing",
+      "target_digest": "3d4a3f68b81f3e77e76669ffb5dffda19b81279cb2ef4b783213587492a2c7ce"
+    }
+  }
 }
