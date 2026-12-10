@@ -24,6 +24,30 @@
           "value": "这条猜想考察，将禁用的循环长度从 $n-1$ 改为 $n-2$ 后，错排计数之差能否由 A238474 的绝对值给出。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=4 the used columns are 3 and 2 and the sequence index is zero. For all larger n the two columns stay in 2 through n.",
+        "correspondence": {
+          "conclusion": "The count in column n−1 minus the count in column n−2 equals the absolute sequence value at n−4. Both subtracted counts are rational casts.",
+          "correspondence": "The heading and COMMENTS give the counted objects, the first FORMULA conjecture gives the ordered equality and the linked tooltip fixes the quotient. These are the clauses anchored to the frozen Target.",
+          "definitions": "The target counts finite permutations of Fin n that are fixed-point-free and have no cycle factor with support size k. The quotient a238474Value uses the zero-based formula given on the source line.",
+          "hypotheses": "The target assumes precisely 4 ≤ n over natural numbers, which keeps both count arguments in the source’s ordinary columns.",
+          "reviewer": "site-review-OAvuWPn8GIuPlviEfj9MY0i8jJWrBENz46w-eNlhMrE",
+          "scope": "The proposition records the first FORMULA conjecture only. The second FORMULA conjecture and COMMENTS row-gcd conjecture have separate universal statements.",
+          "source_statement": "A378495 revision 70 FORMULA first asks whether T(n,n−1) − T(n,n−2) = |A238474(n−4)| holds for every natural n≥4."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines both the counting and sequence functions directly. The mathematical source uses A378495 for the counts and A238474 for the sequence.",
+        "domains": "Sizes and cycle lengths are natural numbers, permutations act on Fin n, counts are natural cardinalities, and numerical equality, division and absolute value are interpreted in ℚ.",
+        "evidence": {
+          "audit_sha256": "233bee38444cb772eea10f1609b3c1888ccda04a4bc42362a205d62ebf2eede8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9249149fc6733deb4a2ef9e4ddabbbb13536ed9103ccbbe2f23703212fee0a70"
+        },
+        "nonvacuity": "The range accepts n=4 and n=5 and every larger natural n. The n=5 case is the instance certified in the fixed upstream refutation.",
+        "preparer": "site-publication-560782dceb51f294405acb7d6aba5f95c43f8d11",
+        "reviewer": "site-review-OAvuWPn8GIuPlviEfj9MY0i8jJWrBENz46w-eNlhMrE",
+        "source_sha256": "b96245e4f04ad9980392c2ffad6210ff6da853583ef731f7ec43bc877796bb96",
+        "target_digest": "3d4a3f68b81f3e77e76669ffb5dffda19b81279cb2ef4b783213587492a2c7ce"
+      },
       "source": {
         "authors": [
           "Peter Kagey"
@@ -34,7 +58,7 @@
         "revision": "560782dceb51f294405acb7d6aba5f95c43f8d11",
         "sha256": "b96245e4f04ad9980392c2ffad6210ff6da853583ef731f7ec43bc877796bb96"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3d4a3f68b81f3e77e76669ffb5dffda19b81279cb2ef4b783213587492a2c7ce"
     }
   }
