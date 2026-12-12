@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For natural numbers $n$ and $k$ with $2\\le k\\le n$, let $T(n,k)$ be the number of derangements in $S_n$ with no cycle of length $k$. A derangement is a permutation with no fixed points.",
+      "id": "derangement-count",
+      "lean_fragment": "noncomputable def a378495Derangements (n : ℕ) : Finset (Perm (Fin n)) := by\n  classical\n  exact Finset.univ.filter (fun p => p ∈ derangements (Fin n))\n\nnoncomputable def a378495Count (n k : ℕ) : ℕ := by\n  classical\n  exact ((a378495Derangements n).filter fun p =>\n    ∀ c ∈ p.cycleFactorsFinset, c.support.card ≠ k).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $m\\in\\mathbb N$, the zero-indexed sequence A238474 is given by\n$$\nb(m)=\\frac{(-1)^m(m+3)!}{2(m+1)}.\n$$",
+      "id": "zero-indexed-quotient",
+      "lean_fragment": "def a238474Value (m : ℕ) : ℚ :=\n  (-1 : ℚ) ^ m * ((m + 3).factorial : ℚ) / (2 * ((m + 1 : ℕ) : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every natural number $n\\ge 4$ satisfy\n$$\nT(n,n-1)-T(n,n-2)=\\lvert b(n-4)\\rvert?\n$$",
+      "id": "universal-adjacent-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n →\n    (a378495Count n (n - 1) : ℚ) - (a378495Count n (n - 2) : ℚ) =\n      |a238474Value (n - 4)|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture ranges over all natural numbers $n\\ge 4$. The difference of the counts and the division in $b(m)$ are taken in $\\mathbb Q$. The OEIS convention $T(n,1)=0$ is outside the two columns used here.",
+      "id": "rational-arithmetic-and-range",
+      "lean_fragment": "def a238474Value (m : ℕ) : ℚ :=\n  (-1 : ℚ) ^ m * ((m + 3).factorial : ℚ) / (2 * ((m + 1 : ℕ) : ℚ))\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n →\n    (a378495Count n (n - 1) : ℚ) - (a378495Count n (n - 2) : ℚ) =\n      |a238474Value (n - 4)|",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-560782dceb51f294405acb7d6aba5f95c43f8d11",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition formalizes the literal equality for every natural n at least four. The pinned TrureTuring result gives a refutation at n=5, where the count difference is 20 and the absolute sequence value is 6.",
+      "credit": "The dossier traces the first FORMULA conjecture to Peter Kagey in 2024. Wolfdieter Lang supplied A238474. The fixed Lean refutation is by TrureTuring contributors.",
+      "motivation": "The entry asks whether the difference between two specific columns of the derangement triangle is determined by the absolute values of the zero-indexed sequence A238474.",
+      "statement": "For natural numbers $n$ and $k$ with $2\\le k\\le n$, let $T(n,k)$ be the number of derangements in $S_n$ with no cycle of length $k$. A derangement is a permutation with no fixed points.\n\nFor each $m\\in\\mathbb N$, the zero-indexed sequence A238474 is given by\n$$\nb(m)=\\frac{(-1)^m(m+3)!}{2(m+1)}.\n$$\nDoes every natural number $n\\ge 4$ satisfy\n$$\nT(n,n-1)-T(n,n-2)=\\lvert b(n-4)\\rvert?\n$$",
+      "title": "Kagey’s OEIS A378495 conjecture on the adjacent difference of derangement counts"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题保留所有自然数 n≥4、原列差顺序和位移 n−4。固定的 TrureTuring 定理在 n=5 处给出否证，此时列差为 20，数列项的绝对值为 6。",
+      "credit": "固定档案把公式栏第一条猜想追溯到 Peter Kagey 于 2024 年的修订。A238474 由 Wolfdieter Lang 提供，固定的 Lean 否证由 TrureTuring 贡献者给出。",
+      "motivation": "OEIS 条目问错排三角表的两个指定列按原式相减后，是否得到从零起算的数列 A238474 对应项的绝对值。",
+      "statement": "对满足 $2\\le k\\le n$ 的自然数 $n$ 和 $k$，记 $T(n,k)$ 为对称群 $S_n$ 中不含长度为 $k$ 的循环的错排数。错排是没有不动点的置换。\n\n数列 A238474 从下标 $0$ 开始。对每个 $m\\in\\mathbb N$，其通项为\n$$\nb(m)=\\frac{(-1)^m(m+3)!}{2(m+1)}.\n$$\n是否对每个自然数 $n\\ge 4$ 都有\n$$\nT(n,n-1)-T(n,n-2)=\\lvert b(n-4)\\rvert?\n$$",
+      "title": "Kagey 的 OEIS A378495 错排计数相邻列差分猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111237-C088-KageyA378495AdjacentDifference",
+  "review_scope": {
+    "boundary_cases": "At n=4 the used columns are 3 and 2 and the sequence index is zero. For all larger n the two columns stay in 2 through n.",
+    "correspondence": {
+      "conclusion": "The count in column n−1 minus the count in column n−2 equals the absolute sequence value at n−4. Both subtracted counts are rational casts.",
+      "correspondence": "The heading and COMMENTS give the counted objects, the first FORMULA conjecture gives the ordered equality and the linked tooltip fixes the quotient. These are the clauses anchored to the frozen Target.",
+      "definitions": "The target counts finite permutations of Fin n that are fixed-point-free and have no cycle factor with support size k. The quotient a238474Value uses the zero-based formula given on the source line.",
+      "hypotheses": "The target assumes precisely 4 ≤ n over natural numbers, which keeps both count arguments in the source’s ordinary columns.",
+      "reviewer": "site-review-OAvuWPn8GIuPlviEfj9MY0i8jJWrBENz46w-eNlhMrE",
+      "scope": "The proposition records the first FORMULA conjecture only. The second FORMULA conjecture and COMMENTS row-gcd conjecture have separate universal statements.",
+      "source_statement": "A378495 revision 70 FORMULA first asks whether T(n,n−1) − T(n,n−2) = |A238474(n−4)| holds for every natural n≥4."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines both the counting and sequence functions directly. The mathematical source uses A378495 for the counts and A238474 for the sequence.",
+    "domains": "Sizes and cycle lengths are natural numbers, permutations act on Fin n, counts are natural cardinalities, and numerical equality, division and absolute value are interpreted in ℚ.",
+    "nonvacuity": "The range accepts n=4 and n=5 and every larger natural n. The n=5 case is the instance certified in the fixed upstream refutation.",
+    "preparer": "site-publication-560782dceb51f294405acb7d6aba5f95c43f8d11",
+    "reviewer": "site-review-OAvuWPn8GIuPlviEfj9MY0i8jJWrBENz46w-eNlhMrE",
+    "source_sha256": "b96245e4f04ad9980392c2ffad6210ff6da853583ef731f7ec43bc877796bb96",
+    "target_digest": "3d4a3f68b81f3e77e76669ffb5dffda19b81279cb2ef4b783213587492a2c7ce"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Kagey"
+    ],
+    "locator": "A378495, archived revision 70, FORMULA (%F), first conjecture, with the literal shift n−4 and range n ≥ 4. The entry heading defines the triangle and FORMULA gives T(n,1) = 0.",
+    "path": "README.md",
+    "prior_credit": "The TrureTuring dossier attributes the conjecture to Peter Kagey and traces it to revision 59 in 2024. Wolfdieter Lang supplied the companion sequence A238474. The fixed TrureTuring declaration refutes the universal identity at $n=5$, with $T(5,4)-T(5,3)=20$ and $\\lvert b(1)\\rvert=6$.",
+    "revision": "560782dceb51f294405acb7d6aba5f95c43f8d11",
+    "sha256": "b96245e4f04ad9980392c2ffad6210ff6da853583ef731f7ec43bc877796bb96"
+  },
+  "source_digest": "b96245e4f04ad9980392c2ffad6210ff6da853583ef731f7ec43bc877796bb96",
+  "sources": {
+    "README.md": {
+      "sha256": "b96245e4f04ad9980392c2ffad6210ff6da853583ef731f7ec43bc877796bb96"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Equiv\n\nnoncomputable def a378495Derangements (n : ℕ) : Finset (Perm (Fin n)) := by\n  classical\n  exact Finset.univ.filter (fun p => p ∈ derangements (Fin n))\n\nnoncomputable def a378495Count (n k : ℕ) : ℕ := by\n  classical\n  exact ((a378495Derangements n).filter fun p =>\n    ∀ c ∈ p.cycleFactorsFinset, c.support.card ≠ k).card\n\ndef a238474Value (m : ℕ) : ℚ :=\n  (-1 : ℚ) ^ m * ((m + 3).factorial : ℚ) / (2 * ((m + 1 : ℕ) : ℚ))\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n →\n    (a378495Count n (n - 1) : ℚ) - (a378495Count n (n - 2) : ℚ) =\n      |a238474Value (n - 4)|\n",
+    "state": "preparing",
+    "target_digest": "3d4a3f68b81f3e77e76669ffb5dffda19b81279cb2ef4b783213587492a2c7ce"
+  },
+  "target_id": "proposition"
+}
